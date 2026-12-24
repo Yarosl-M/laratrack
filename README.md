@@ -49,7 +49,7 @@ docker compose run --rm php composer install
 docker compose run --rm php php artisan make:migration create_tickets_table --create=tickets
 ```
 
-Файлы проекта и установленные зависимости остаются на хосте. Контейнер с PostgreSQL и запуск приложения через браузер можно настроить отдельно.
+Исходники остаются в папке проекта на компьютере для редактирования. Composer-зависимости хранятся в Docker volume.
 
 ## Основные сценарии
 
