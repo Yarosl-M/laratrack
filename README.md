@@ -25,7 +25,7 @@ LaraTrack — веб-система управления обращениями 
 
 - PHP 8.1+
 - Laravel 10
-- MySQL
+- PostgreSQL
 - Blade
 - Vanilla CSS и JavaScript
 - PHPUnit
@@ -34,8 +34,7 @@ LaraTrack — веб-система управления обращениями 
 
 - PHP 8.1 или новее
 - Composer
-- Node.js и npm
-- MySQL
+- PostgreSQL
 
 ## Локальный запуск
 
@@ -43,7 +42,6 @@ LaraTrack — веб-система управления обращениями 
 
 ```bash
 composer install
-npm install
 ```
 
 2. Создайте файл окружения:
@@ -60,18 +58,18 @@ Copy-Item .env.example .env
 php artisan key:generate
 ```
 
-3. Настройте подключение к MySQL в `.env`:
+3. Настройте подключение к PostgreSQL в `.env`:
 
 ```dotenv
-DB_CONNECTION=mysql
+DB_CONNECTION=pgsql
 DB_HOST=127.0.0.1
-DB_PORT=3306
+DB_PORT=5432
 DB_DATABASE=laratrack
-DB_USERNAME=root
+DB_USERNAME=postgres
 DB_PASSWORD=
 ```
 
-Создайте базу `laratrack` в MySQL перед следующим шагом.
+Создайте базу `laratrack` в PostgreSQL перед следующим шагом.
 
 4. Выполните миграции:
 
@@ -93,11 +91,10 @@ php artisan migrate:fresh
 php artisan storage:link
 ```
 
-6. Запустите сервер Laravel и сборщик фронтенда:
+6. Запустите сервер Laravel:
 
 ```bash
 php artisan serve
-npm run dev
 ```
 
 Приложение будет доступно по адресу `http://127.0.0.1:8000`.
