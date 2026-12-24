@@ -32,72 +32,24 @@ LaraTrack — веб-система управления обращениями 
 
 ## Требования
 
-- PHP 8.1 или новее
-- Composer
-- PostgreSQL
+- Docker Desktop с Docker Compose
 
-## Локальный запуск
+## PHP через Docker
 
-1. Установите зависимости:
-
-```bash
-composer install
-```
-
-2. Создайте файл окружения:
-
-```bash
-cp .env.example .env
-php artisan key:generate
-```
-
-В Windows PowerShell копирование можно выполнить так:
+Соберите образ и установите PHP-зависимости проекта:
 
 ```powershell
-Copy-Item .env.example .env
-php artisan key:generate
+docker compose build php
+docker compose run --rm php composer install
 ```
 
-3. Настройте подключение к PostgreSQL в `.env`:
+Запускайте Artisan-команды в одноразовом контейнере. Например, чтобы создать миграцию:
 
-```dotenv
-DB_CONNECTION=pgsql
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=laratrack
-DB_USERNAME=postgres
-DB_PASSWORD=
+```powershell
+docker compose run --rm php php artisan make:migration create_tickets_table --create=tickets
 ```
 
-Создайте базу `laratrack` в PostgreSQL перед следующим шагом.
-
-4. Выполните миграции:
-
-```bash
-php artisan migrate
-```
-
-При необходимости полностью пересоздать текущую локальную схему:
-
-```bash
-php artisan migrate:fresh
-```
-
-Примечание: миграции предметных таблиц для тикетов, сообщений, ролей и тегов в репозитории отсутствуют; для запуска полного приложения потребуется восстановить или добавить схему базы данных. Сам `DatabaseSeeder` в текущей версии не выполняет первоначальное заполнение при запуске. Справочники `Permission` и `Priority` создаются в статических методах `DatabaseSeeder::initPermissions()` и `DatabaseSeeder::initPriorities()`, поэтому для демо-базы их реализацию нужно дополнить в seeder и выполнить через `php artisan db:seed`.
-
-5. Создайте символическую ссылку для загруженных файлов:
-
-```bash
-php artisan storage:link
-```
-
-6. Запустите сервер Laravel:
-
-```bash
-php artisan serve
-```
-
-Приложение будет доступно по адресу `http://127.0.0.1:8000`.
+Файлы проекта и установленные зависимости остаются на хосте. Контейнер с PostgreSQL и запуск приложения через браузер можно настроить отдельно.
 
 ## Основные сценарии
 
@@ -106,14 +58,6 @@ php artisan serve
 - Сотрудники и клиенты обмениваются сообщениями внутри тикета.
 - После решения обращение закрывается, оценивается и может быть отправлено в архив.
 - Администратор управляет пользователями, правами доступа и тегами.
-
-## Тесты
-
-Запустите тесты PHPUnit:
-
-```bash
-php artisan test
-```
 
 ## Ограничения текущей версии
 
